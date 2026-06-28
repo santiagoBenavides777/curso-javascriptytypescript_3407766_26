@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Droguería — Cambio</title>
+</head>
+<body>
+<h2>Calculadora de cambio</h2>
+<script>
+let totalCompra = parseFloat(prompt("Ingrese el valor total de la compra:"));
+let entregado = parseFloat(prompt("Ingrese el valor entregado por el cliente:"));
+
+if (entregado < totalCompra) {
+  alert("Dinero insuficiente, faltan $" + (totalCompra - entregado).toLocaleString("es-CO"));
+} else if (entregado === totalCompra) {
+  alert("No hay cambio");
+} else {
+  let cambio = entregado - totalCompra;
+  document.write("<h3>Resultado</h3>");
+  document.write("Compra: $" + totalCompra.toLocaleString("es-CO") + "<br>");
+  document.write("Entregado: $" + entregado.toLocaleString("es-CO") + "<br>");
+  document.write("<strong>Cambio: $" + cambio.toLocaleString("es-CO") + "</strong>");
+}
+</script>
+</body>
+</html>

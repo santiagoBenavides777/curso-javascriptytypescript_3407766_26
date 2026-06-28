@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Papelería — Descuento</title>
+</head>
+<body>
+<h2>Descuento escolar</h2>
+<script>
+let producto = prompt("Ingrese el nombre del producto:");
+let precio = parseFloat(prompt("Ingrese el precio original:"));
+let porcentaje = parseFloat(prompt("Ingrese el porcentaje de descuento:"));
+
+if (porcentaje < 1 || porcentaje > 70) {
+  alert("Porcentaje no válido, debe estar entre 1% y 70%");
+} else {
+  let descuento = precio * (porcentaje / 100);
+  let precioFinal = precio - descuento;
+  let mensaje = porcentaje > 50 ? "¡Oferta especial!" : "Precio de temporada";
+
+  document.write("<h3>Resultado</h3>");
+  document.write("Producto: " + producto + "<br>");
+  document.write("Precio original: $" + precio.toLocaleString("es-CO") + "<br>");
+  document.write("Descuento: $" + descuento.toLocaleString("es-CO") + "<br>");
+  document.write("<strong>Precio final: $" + precioFinal.toLocaleString("es-CO") + "</strong><br>");
+  document.write(mensaje);
+}
+</script>
+</body>
+</html>

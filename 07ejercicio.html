@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Telefonía — Planes</title>
+</head>
+<body>
+<h2>Contratación de Plan</h2>
+<script>
+let nombre = prompt("Ingrese su nombre:");
+let plan = parseInt(prompt("Ingrese el número del plan (1, 2 o 3):"));
+
+nombre = nombre.toLowerCase();
+nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+
+let gigas, precio;
+switch (plan) {
+  case 1: gigas = 2; precio = 25000; break;
+  case 2: gigas = 5; precio = 45000; break;
+  case 3: gigas = 10; precio = 75000; break;
+  default: alert("Plan no disponible");
+}
+
+if (precio) {
+  document.write("<h3>Contrato</h3>");
+  document.write("Cliente: " + nombre + "<br>");
+  document.write("Plan elegido: " + plan + "<br>");
+  document.write("Gigas incluidos: " + gigas + " GB<br>");
+  document.write("Valor mensual: $" + precio.toLocaleString("es-CO"));
+}
+</script>
+</body>
+</html>

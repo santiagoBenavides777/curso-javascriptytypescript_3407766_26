@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Academia de Idiomas — Evaluación</title>
+</head>
+<body>
+<h2>Evaluación de nivel de inglés</h2>
+<script>
+// Pedir datos al usuario
+let nombre = prompt("Ingrese el nombre del estudiante:");
+let speaking = parseFloat(prompt("Ingrese la nota de Speaking (0-100):"));
+let listening = parseFloat(prompt("Ingrese la nota de Listening (0-100):"));
+let reading = parseFloat(prompt("Ingrese la nota de Reading (0-100):"));
+let writing = parseFloat(prompt("Ingrese la nota de Writing (0-100):"));
+
+// Guardar notas en arreglo
+let notas = [speaking, listening, reading, writing];
+
+// Variables para suma y nota más baja
+let suma = 0;
+let notaBaja = 100;
+
+// Recorrer arreglo con for clásico
+for (let i = 0; i < notas.length; i++) {
+  suma += notas[i];
+  if (notas[i] < notaBaja) {
+    notaBaja = notas[i];
+  }
+}
+
+// Calcular promedio
+let promedio = suma / notas.length;
+
+// Asignar nivel según promedio
+let nivel;
+if (promedio >= 90) {
+  nivel = "C2 — Maestría";
+} else if (promedio >= 75) {
+  nivel = "C1 — Avanzado";
+} else if (promedio >= 60) {
+  nivel = "B2 — Intermedio alto";
+} else if (promedio >= 45) {
+  nivel = "B1 — Intermedio";
+} else {
+  nivel = "A2 — Básico";
+}
+
+// Mostrar resultados en la página
+document.write("<h3>Resultado</h3>");
+document.write("Estudiante: " + nombre + "<br>");
+document.write("Speaking: " + speaking + "<br>");
+document.write("Listening: " + listening + "<br>");
+document.write("Reading: " + reading + "<br>");
+document.write("Writing: " + writing + "<br>");
+document.write("Nota más baja: " + notaBaja + "<br>");
+document.write("Promedio: " + promedio.toFixed(2) + "<br>");
+document.write("<strong>Nivel asignado: " + nivel + "</strong>");
+</script>
+</body>
+</html>

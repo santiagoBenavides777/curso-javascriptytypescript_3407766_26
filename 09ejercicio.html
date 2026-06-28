@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Veterinaria — Edad</title>
+</head>
+<body>
+<h2>Edad en años humanos</h2>
+<script>
+let nombre = prompt("Ingrese el nombre de la mascota:");
+let tipo = prompt("Ingrese el tipo de mascota (perro o gato):").toLowerCase();
+let edad = parseInt(prompt("Ingrese la edad en años de mascota:"));
+let edadHumana;
+
+if (tipo === "perro") {
+  // Si es perro: primeros 2 años = 10.5 cada uno, luego 4 por año
+  edadHumana = edad <= 2 ? edad * 10.5 : (2 * 10.5) + ((edad - 2) * 4);
+} else if (tipo === "gato") {
+  // Si es gato: primeros 2 años = 12 cada uno, luego 4 por año
+  edadHumana = edad <= 2 ? edad * 12 : (2 * 12) + ((edad - 2) * 4);
+} else {
+  alert("Tipo de mascota no reconocido");
+}
+
+// Mostrar resultados si el tipo es válido
+if (tipo === "perro" || tipo === "gato") {
+  document.write("<h3>Resultado</h3>");
+  document.write("Nombre: " + nombre + "<br>");
+  document.write("Tipo: " + tipo + "<br>");
+  document.write("Edad en años de mascota: " + edad + "<br>");
+  document.write("<strong>Edad equivalente en humanos: " + edadHumana + " años</strong>");
+}
+</script>
+</body>
+</html>
